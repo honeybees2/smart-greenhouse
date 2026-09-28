@@ -4,14 +4,16 @@ projeto final da disciplina tpse 2
 
 beatriz s. l. do carmo e fca sabrina s. mendes
 
-material necessário:
+descrição:
+o projeto visa utilizar de sensores e atuadores para implementar o protótipo de uma estufa inteligente que automatiza processos como a rega das plantas, resfriamento do ambiente via ventilação e iluminação, e adicionalmente disponibiliza via dashboard web e display local as informações coletadas pelos sensores. 
 
-display oled (bea tem)
-dht11 (bea tem)
-ldr (bea tem um modulo)
-mq (tem no pet mas so a gente queira soldar tem online por 15 a 25 reais)
-buzzer (bea tem)
-relés (bea tem um modulo com 2, tem que ver se da certo usar)
+material necessário:
+display oled
+dht11
+ldr
+mq-2
+buzzer 
+relés
 cooler 
 bomba
 lampada led
