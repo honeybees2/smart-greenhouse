@@ -9,11 +9,10 @@ o projeto visa utilizar de sensores e atuadores para implementar o protótipo de
 
 material necessário:
 display oled
-dht11
-ldr
-mq-2
-buzzer 
-relés
+sht30
+vem770l
+relé ssr 
+mosfet
 cooler 
 bomba
 lampada led
