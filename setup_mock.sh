@@ -16,7 +16,7 @@
 # pelo arquivo "name", como na placa.
 
 ROOT=./mock_sys
-GPIOS="66 67 69"
+GPIOS="66 67 69 117 49"
 FATOR_LUX=0.5376       # igual a VEML_LUX_POR_CONTAGEM em config.h
 
 HWMON="$ROOT/class/hwmon/hwmon3"

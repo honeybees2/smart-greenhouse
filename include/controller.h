@@ -28,6 +28,7 @@ typedef struct {
     /* a carga quer ligar mas esta esperando sua vez (so informativo) */
     bool bomba_aguardando;
     bool cooler_aguardando;
+    bool lampada_aguardando;
 } controller_t;
 
 void controller_init(controller_t *c);

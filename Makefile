@@ -5,7 +5,7 @@
 #   make run     -> cria o mock e roda a versao local
 #   make clean
 
-CROSS  ?= arm-linux-gnueabihf-
+CROSS  ?= arm-tpse2-linux-musleabihf-
 SRC    := $(wildcard src/*.c)
 HDR    := $(wildcard include/*.h)
 

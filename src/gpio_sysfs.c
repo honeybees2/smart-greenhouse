@@ -114,6 +114,42 @@ int atuadores_init(void)
     return 0;
 }
 
+static int led_set(int pin, bool aceso)
+{
+    return gpio_write(pin, aceso ? LED_NIVEL_ACESO : !LED_NIVEL_ACESO);
+}
+
+int led_verde(bool aceso)    { return led_set(GPIO_LED_VERDE, aceso); }
+int led_vermelho(bool aceso) { return led_set(GPIO_LED_VERMELHO, aceso); }
+
+int led_status_init(void)
+{
+    static const int pinos[] = { GPIO_LED_VERDE, GPIO_LED_VERMELHO };
+
+    for (unsigned i = 0; i < sizeof pinos / sizeof pinos[0]; i++) {
+        int r = gpio_export(pinos[i]);
+        if (r < 0) {
+            fprintf(stderr, "led gpio_export(%d): %s\n", pinos[i], strerror(-r));
+            return r;
+        }
+        /* nasce apagado (high/low ja define o nivel junto com a direcao) */
+        r = gpio_set_direction(pinos[i], DIR_DESLIGADO(LED_NIVEL_ACESO));
+        if (r < 0) {
+            fprintf(stderr, "led gpio_set_direction(%d): %s\n", pinos[i], strerror(-r));
+            return r;
+        }
+    }
+    return led_verde(true);      /* verde: daemon em execucao */
+}
+
+void led_status_shutdown(void)
+{
+    led_verde(false);
+    led_vermelho(false);
+    gpio_unexport(GPIO_LED_VERDE);
+    gpio_unexport(GPIO_LED_VERMELHO);
+}
+
 void atuadores_shutdown(void)
 {
     atuador_bomba(false);

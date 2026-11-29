@@ -20,16 +20,25 @@
 /* ---------------------------------------------------------------------------
  * GPIOs dos atuadores (numeracao global do Linux)
  * >>> PROVISORIOS (guia da Pessoa 1, 25/11): DTB ainda nao carregado na BBB.
- *     Lampada P8_7 = GPIO2_2 = 66 | Cooler P8_8 = GPIO2_3 = 67
+ *     Fita Led P8_7 = GPIO2_2 = 66 | Cooler P8_8 = GPIO2_3 = 67
  *     Bomba   P8_9 = GPIO2_5 = 69
  * ------------------------------------------------------------------------ */
 #define GPIO_LAMPADA  66
 #define GPIO_COOLER   67
 #define GPIO_BOMBA    69
 
+/* ---------------------------------------------------------------------------
+*  LED RGB de status
+*  Verde P9_25 = GPIO3_21 = 117
+*  Vermelho P9_23 = GPIO1_17 = 49
+---------------------------------------------------------------------------*/
+#define GPIO_LED_VERDE     117
+#define GPIO_LED_VERMELHO   49
+
 /* Nivel logico que LIGA cada carga. Polaridade ainda nao confirmada na
  * bancada: se mudar, e so alterar aqui. */
-#define LAMPADA_NIVEL_LIGADA  0   /* SSR ativo-baixo */
+#define LAMPADA_NIVEL_LIGADA  0   /* relé ativo-baixo */
+#define LED_NIVEL_ACESO       1 /* 1 = catodo comum 0 = anodo comum*/
 #define COOLER_NIVEL_LIGADO   1   /* MOSFET ativo-alto */
 #define BOMBA_NIVEL_LIGADA    1   /* MOSFET ativo-alto */
 

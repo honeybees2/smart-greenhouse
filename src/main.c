@@ -70,6 +70,11 @@ static const char *txt_bomba(const controller_t *c)
     return controller_nome_estado_bomba(c->bomba_estado);
 }
 
+static bool ha_falha_sensor(const sensors_data_t *s)
+{
+    return !s->sht_valido || !s->lux_valido || !s->solo_adc_valido;
+}
+
 static void registrar(uint64_t t0, const sensors_data_t *s, const controller_t *c)
 {
     char sht[32], lux[16], solo[48];
@@ -85,12 +90,13 @@ static void registrar(uint64_t t0, const sensors_data_t *s, const controller_t *
         snprintf(solo, sizeof solo, "Solo=--");
     }
 
-    printf("[%6.1fs] %s %s %s | BMB=%s CLR=%s%s LMP=%s (bomba:%s)\n",
+    printf("[%6.1fs] %s %s %s | BMB=%s CLR=%s%s LMP=%s%s (bomba:%s)\n",
            (millis_monotonic() - t0) / 1000.0, sht, solo, lux,
            c->bomba   ? "ON" : "OFF",
            c->cooler  ? "ON" : "OFF",
            c->cooler_aguardando ? "(aguardando partida)" : "",
            c->lampada ? "ON" : "OFF",
+           c->lampada_aguardando ? "(aguardando partida)" : "",
            txt_bomba(c));
     fflush(stdout);
 }
@@ -113,11 +119,14 @@ int main(int argc, char **argv)
 
     instalar_sinais();
 
-    /* Todas as saidas nascem DESLIGADAS antes de qualquer logica automatica */
-    if (atuadores_init() < 0) {
+        if (led_status_init() < 0)
+            fprintf(stderr, "aviso: LED RGB indisponivel, seguindo sem sinalizacao\n");
+    
+        if (atuadores_init() < 0) {
         fprintf(stderr, "falha ao inicializar os GPIOs (precisa de root na BBB e do "
                         "DTB com os pinos; no notebook rode ./setup_mock.sh)\n");
         atuadores_shutdown();
+        led_vermelho(true);
         return 1;
     }
 
@@ -142,6 +151,8 @@ int main(int argc, char **argv)
     uint64_t ultimo_log = 0;
     bool primeiro_log = true;
     int status = 0;
+    bool falha_critica = false;
+    bool vermelho_aceso = false;
 
     for (long ciclo = 0; g_rodando && (max_ciclos == 0 || ciclo < max_ciclos); ciclo++) {
         sensors_read_all(&sens);
@@ -154,7 +165,16 @@ int main(int argc, char **argv)
         if (r < 0) {
             fprintf(stderr, "falha critica ao acionar GPIO: %s\n", strerror(-r));
             status = 1;
+            falha_critica = true;
             break;
+        }
+        
+        bool falha = ha_falha_sensor(&sens);
+        if (falha != vermelho_aceso){
+            led_vermelho(falha);
+            vermelho_aceso = falha;;
+            fprintf(stderr, falha ? "FALHA: sensor sem dado valido (LED vermelho aceso)\n"
+                                  : "sensores normalizados (LED vermelho apagado)\n");
         }
 
         if (oled_ok)
@@ -174,6 +194,14 @@ int main(int argc, char **argv)
     /* Encerramento seguro: tudo desligado e pinos liberados. */
     printf("encerrando: desligando atuadores e liberando GPIOs\n");
     atuadores_shutdown();
+    
+    if(falha_critica) {
+        /* cargas desligadas, mas os LEDs ficam exportados e sinalizando a falha */
+        led_verde(true);
+        led_vermelho(true);
+    } else {
+        led_status_shutdown(); /* parada normal: apaga os dois e libera os pinos */
+    }
     if (oled_ok) {
         oled_clear();
         oled_flush();

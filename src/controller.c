@@ -12,6 +12,7 @@ void controller_init(controller_t *c)
     c->houve_partida = false;
     c->bomba_aguardando = false;
     c->cooler_aguardando = false;
+    c->lampada_aguardando = false;
 }
 
 const char *controller_nome_estado_bomba(bomba_estado_t e)
@@ -43,6 +44,7 @@ void controller_step(controller_t *c, const sensors_data_t *s, uint64_t now_ms)
 {
     c->bomba_aguardando = false;
     c->cooler_aguardando = false;
+    c->lampada_aguardando = false;
 
     /* --- Cooler: histerese 25.5 / 28.0 C. Sem dado valido: desligado. --- */
     bool cooler_quer = false;
@@ -64,14 +66,26 @@ void controller_step(controller_t *c, const sensors_data_t *s, uint64_t now_ms)
         }
     }
 
-    /* --- Lampada (SSR, rede AC: nao pesa na fonte de 12 V).
+    /* --- Lampada (relé, 12V).
      *     Histerese 300 / 600 lux. Sem dado valido: desligada. --- */
-    if (!s->lux_valido)
-        c->lampada = false;
+    bool lampada_quer = c->lampada;
+     if (!s->lux_valido)
+        lampada_quer = false;
     else if (!c->lampada && s->lux <= LUX_LAMPADA_LIGA)
-        c->lampada = true;
+        lampada_quer = true;
     else if (c->lampada && s->lux >= LUX_LAMPADA_DESLIGA)
+        lampada_quer = false;
+
+    if(!lampada_quer) {
         c->lampada = false;
+    } else if (!c->lampada){
+        if (partida_liberada(c, now_ms)){
+            c->lampada = true;
+            registrar_partida (c, now_ms);
+        } else {
+            c->lampada_aguardando = true;
+        }
+    }
 
     /* --- Bomba: irrigacao pulsada (3 s ligada, 30 s de cooldown) --- */
     switch (c->bomba_estado) {
@@ -98,8 +112,9 @@ void controller_step(controller_t *c, const sensors_data_t *s, uint64_t now_ms)
         break;
 
     case BOMBA_COOLDOWN:
-        if (now_ms - c->bomba_t0_ms >= BOMBA_COOLDOWN_MS)
+        if (now_ms - c->bomba_t0_ms >= BOMBA_COOLDOWN_MS){
             c->bomba_estado = BOMBA_OCIOSA;
+        }
         break;
     }
 }
