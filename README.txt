@@ -5,16 +5,15 @@ projeto final da disciplina tpse 2
 beatriz s. l. do carmo e fca sabrina s. mendes
 
 descrição:
-o projeto visa utilizar de sensores e atuadores para implementar o protótipo de uma estufa inteligente que automatiza processos como a rega das plantas, resfriamento do ambiente via ventilação e iluminação, e adicionalmente disponibiliza via dashboard web e display local as informações coletadas pelos sensores. 
+o projeto utilizaa de sensores e atuadores para implementar uma estufa inteligente que automatiza processos como a rega das plantas, resfriamento do ambiente via ventilação e iluminação, e adicionalmente disponibiliza via display local e led de status as informações úteis ao operados. 
 
 material necessário:
 display oled
 sht30
 vem770l
-relé ssr 
+relé
 mosfet
 cooler 
 bomba
-lampada led
-
-prazo: 04/12/2026
+fita led
+led rgb
