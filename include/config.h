@@ -113,9 +113,9 @@
     #define ADC_SOLO_SECO     3200
     #define ADC_SOLO_MOLHADO  1300
 #else
-    #define SOLO_CALIBRADO    0
-    #define ADC_SOLO_SECO     0       /* <- medir em solo seco   */
-    #define ADC_SOLO_MOLHADO  0       /* <- medir em solo umido  */
+    #define SOLO_CALIBRADO    1
+    #define ADC_SOLO_SECO     3312       /* <- medir em solo seco   */
+    #define ADC_SOLO_MOLHADO  553       /* <- medir em solo umido  */
 #endif
 #define ADC_JANELA        5
 
