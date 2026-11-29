@@ -1,19 +1,26 @@
-smart greenhouse
+# Smart Greenhouse
 
-projeto final da disciplina tpse 2
+Projeto final da disciplina **Técnicas de Programação para Sistemas Embarcados II (TPSE 2)**.
 
-beatriz s. l. do carmo e fca sabrina s. mendes
+**Autoras:** Beatriz S. L. do Carmo e Fca. Sabrina S. Mendes
 
-descrição:
-o projeto utilizaa de sensores e atuadores para implementar uma estufa inteligente que automatiza processos como a rega das plantas, resfriamento do ambiente via ventilação e iluminação, e adicionalmente disponibiliza via display local e led de status as informações úteis ao operados. 
+## Descrição
 
-material necessário:
-display oled
-sht30
-vem770l
-relé
-mosfet
-cooler 
-bomba
-fita led
-led rgb
+O projeto utiliza sensores e atuadores para implementar uma estufa inteligente que automatiza processos como a rega das plantas, o resfriamento do ambiente via ventilação e o controle de iluminação. Adicionalmente, disponibiliza informações úteis ao operador por meio de um display local e um LED de status.
+
+## Material Necessário
+
+* **Sensores:**
+  * SHT30 (temperatura e umidade)
+  * VEML7700 (luminosidade)
+  * Sensor de umidade do solo
+* **Atuadores:**
+  * Bomba d'água
+  * Cooler
+  * Fita LED
+* **Sinalização e Interface:**
+  * Display OLED
+  * LED RGB
+* **Eletrônica de Acionamento:**
+  * Módulo Relé
+  * MOSFET
