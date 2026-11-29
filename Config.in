@@ -1,0 +1,6 @@
+config BR2_PACKAGE_ESTUFA_DAEMON
+	bool "estufa-daemon"
+	help
+	  Daemon da estufa inteligente (BeagleBone Black): le SHT30, VEML7700
+	  e o ADC do solo, controla cooler, bomba e fita LED por sysfs,
+	  mostra o estado no OLED SSD1306 e sinaliza falhas no LED RGB.

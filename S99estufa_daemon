@@ -1,0 +1,22 @@
+#!/bin/sh
+
+DAEMON=/usr/bin/estufa-daemon
+NOME=estufa-daemon
+LOG=/var/log/estufa.log    
+
+case "$1" in
+    start)
+        if pidof $NOME >/dev/null; then
+            echo "$NOME ja esta em execucao"
+            exit 0
+        fi
+        echo "Iniciando $NOME..."
+        $DAEMON -i 500 >/dev/null 2>>$LOG &
+        ;;
+    stop)
+        echo "Parando $NOME..."
+        killall $NOME 2>/dev/null     # SIGTERM: o daemon desliga as cargas e libera os GPIOs
+        ;;
+    restart)
+        $0 stop
+"~/Downloads/S99estufa" 31L, 745B                             1,1          Topo

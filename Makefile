@@ -15,7 +15,7 @@ CFLAGS_BASE := -std=gnu11 -O2 $(WARN) -Iinclude
 BIN_LOCAL := build/local/estufa
 BIN_ARM   := build/arm/estufa-daemon
 
-.PHONY: all local arm check run clean
+.PHONY: all local arm check run clean buildroot
 
 # Compila o codigo da PLACA (I2C real, sem SIMULACAO_LOCAL) com o gcc do host,
 # so para conferir erros/warnings; o binario nao e executavel no notebook.
@@ -36,6 +36,14 @@ arm: $(BIN_ARM)
 $(BIN_ARM): $(SRC) $(HDR)
 	@mkdir -p $(dir $@)
 	$(CROSS)gcc $(CFLAGS_BASE) -o $@ $(SRC)
+
+BIN_BR := build/buildroot/estufa-daemon
+
+buildroot: $(BIN_BR)
+
+$(BIN_BR): $(SRC) $(HDR)
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS_BASE) $(CFLAGS) -o $@ $(SRC) $(LDFLAGS)
 
 run: local
 	@[ -d mock_sys ] || ./setup_mock.sh
