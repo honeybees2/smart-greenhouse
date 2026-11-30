@@ -2,7 +2,7 @@
 
 DAEMON=/usr/bin/estufa-daemon
 NOME=estufa-daemon
-LOG=/var/log/estufa.log    
+LOG=/var/log/estufa.log     # so stderr (avisos e falhas); o log periodico vai para /dev/null
 
 case "$1" in
     start)
@@ -19,4 +19,13 @@ case "$1" in
         ;;
     restart)
         $0 stop
-"~/Downloads/S99estufa" 31L, 745B                             1,1          Topo
+        sleep 1                       # tempo para liberar os pinos
+        $0 start
+        ;;
+    *)
+        echo "Uso: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+
+exit 0
