@@ -7,11 +7,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
-
-#ifndef SIMULACAO_LOCAL
 #include <linux/i2c-dev.h>
 #include <sys/ioctl.h>
-#endif
 
 static int     fd = -1;
 static uint8_t buf[OLED_LARGURA * OLED_PAGINAS];   /* 1024 bytes */
@@ -83,9 +80,8 @@ static const uint8_t font5x7[][5] = {
 #define FONT_ULTIMO    (FONT_PRIMEIRO + (int)(sizeof font5x7 / sizeof font5x7[0]) - 1)
 
 /* ------------------------------------------------------------------------ */
-/* I2C (so na placa)                                                        */
+/* I2C                                                       */
 /* ------------------------------------------------------------------------ */
-#ifndef SIMULACAO_LOCAL
 
 #define CTRL_CMD   0x00
 #define CTRL_DADOS 0x40
@@ -101,19 +97,8 @@ static int enviar_cmds(const uint8_t *cmds, size_t n)
     return 0;
 }
 
-#endif
-
 int oled_init(void)
 {
-#ifdef SIMULACAO_LOCAL
-    FILE *f = fopen(OLED_DEVICE, "w");
-    if (!f)
-        return -errno;
-    fclose(f);
-    fd = 0;                      /* marca como "aberto" */
-    oled_clear();
-    return 0;
-#else
     fd = open(OLED_DEVICE, O_RDWR);
     if (fd < 0)
         return -errno;
@@ -153,16 +138,13 @@ int oled_init(void)
 
     oled_clear();
     return oled_flush();
-#endif
 }
 
 void oled_close(void)
 {
     if (fd < 0)
         return;
-#ifndef SIMULACAO_LOCAL
     close(fd);
-#endif
     fd = -1;
 }
 
@@ -194,21 +176,6 @@ int oled_flush(void)
     if (fd < 0)
         return -ENODEV;
 
-#ifdef SIMULACAO_LOCAL
-    FILE *f = fopen(OLED_DEVICE, "w");
-    if (!f)
-        return -errno;
-
-    for (int y = 0; y < OLED_ALTURA; y++) {
-        for (int x = 0; x < OLED_LARGURA; x++) {
-            int bit = (buf[(y / 8) * OLED_LARGURA + x] >> (y % 8)) & 1;
-            fputc(bit ? '#' : '.', f);
-        }
-        fputc('\n', f);
-    }
-    fclose(f);
-    return 0;
-#else
     static const uint8_t janela[] = {
         0x21, 0, OLED_LARGURA - 1,       /* colunas 0..127 */
         0x22, 0, OLED_PAGINAS - 1,       /* paginas 0..7   */
@@ -225,7 +192,6 @@ int oled_flush(void)
             return errno ? -errno : -EIO;
     }
     return 0;
-#endif
 }
 
 /* Layout (cabem 21 caracteres por linha: 128 px / 6 px):

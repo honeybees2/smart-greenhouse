@@ -30,7 +30,6 @@ int gpio_export(int pin)
     if (r < 0)
         return r;
 
-    /* O diretorio gpioN pode demorar alguns ms para aparecer (udev). */
     char dir[96];
     snprintf(dir, sizeof dir, GPIO_BASE_PATH "/gpio%d/direction", pin);
     for (int i = 0; i < 20; i++) {
@@ -70,7 +69,7 @@ int gpio_write(int pin, int value)
     return escrever_arquivo(path, value ? "1" : "0");
 }
 
-/* A polaridade de cada carga fica em config.h (*_NIVEL_*); o resto do
+/* A polaridade de cada carga fica em config.h (*_NIVEL_*) o resto do
  * daemon so fala em ligar/desligar. */
 int atuador_bomba(bool ligar)
 {

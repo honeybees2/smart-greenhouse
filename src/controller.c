@@ -25,9 +25,7 @@ const char *controller_nome_estado_bomba(bomba_estado_t e)
     return "?";
 }
 
-/* Arbitro de partidas: a fonte de 12 V so tolera uma partida de motor por
- * vez. Desligar e sempre imediato; LIGAR exige que nenhuma outra carga
- * (cooler ou bomba) tenha partido nos ultimos PARTIDA_INTERVALO_MS. */
+/* a fonte de 12 V so tolera uma partida de motor por vez.*/
 static bool partida_liberada(const controller_t *c, uint64_t now_ms)
 {
     return !c->houve_partida ||
