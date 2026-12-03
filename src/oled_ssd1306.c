@@ -214,7 +214,7 @@ int oled_show_estufa(const sensors_data_t *s, const controller_t *c)
     else
         snprintf(l[1], sizeof l[1], "Temp:--C Umid:--%%");
 
-    /* Solo: % se calibrado; senao o valor bruto do ADC ("r") para calibrar */
+    /* Solo: */
     char solo[12], lux[8];
     if (s->solo_valido)           snprintf(solo, sizeof solo, "%d%%", s->solo_pct);
     else if (s->solo_adc_valido)  snprintf(solo, sizeof solo, "r%d", s->solo_adc);
