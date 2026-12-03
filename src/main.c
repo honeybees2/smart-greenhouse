@@ -1,9 +1,4 @@
-/* Estufa Inteligente - BeagleBone Black (user space, via sysfs)
- *
- * Uso: estufa [-n ciclos] [-i periodo_ms]
- *   -n  numero de ciclos (0 = infinito, padrao)
- *   -i  periodo do laco em ms (padrao: LOOP_PERIODO_MS)
- */
+/* Estufa Inteligente - BeagleBone Black*/
 #include <errno.h>
 #include <signal.h>
 #include <stdio.h>
@@ -43,8 +38,8 @@ static void dormir_ms(unsigned ms)
     nanosleep(&ts, NULL);        /* retorna cedo com EINTR em SIGINT/SIGTERM */
 }
 
-/* Aplica no hardware apenas o que mudou. Retorna 0 ou -errno (falha critica).
- * O controlador ja garante que cooler e bomba nao partem juntos. */
+/* aplica no hardware apenas o que mudou. rtorna 0 ou -errno (falha critica).
+ * o controlador ja garante que cooler e bomba nao partem juntos. */
 static int aplicar_atuadores(const controller_t *c, controller_t *aplicado)
 {
     int r;
@@ -124,7 +119,7 @@ int main(int argc, char **argv)
     
         if (atuadores_init() < 0) {
         fprintf(stderr, "falha ao inicializar os GPIOs (precisa de root na BBB e do "
-                        "DTB com os pinos; no notebook rode ./setup_mock.sh)\n");
+                        "DTB com os pinos)\n");
         atuadores_shutdown();
         led_vermelho(true);
         return 1;
@@ -191,7 +186,7 @@ int main(int argc, char **argv)
         dormir_ms(periodo_ms);
     }
 
-    /* Encerramento seguro: tudo desligado e pinos liberados. */
+    /*tudo desligado e pinos liberados*/
     printf("encerrando: desligando atuadores e liberando GPIOs\n");
     atuadores_shutdown();
     
@@ -200,7 +195,7 @@ int main(int argc, char **argv)
         led_verde(true);
         led_vermelho(true);
     } else {
-        led_status_shutdown(); /* parada normal: apaga os dois e libera os pinos */
+        led_status_shutdown(); /*apaga os dois e libera os pinos */
     }
     if (oled_ok) {
         oled_clear();

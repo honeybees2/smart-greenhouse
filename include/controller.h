@@ -25,7 +25,7 @@ typedef struct {
     uint64_t ultima_partida_ms;
     bool     houve_partida;
 
-    /* a carga quer ligar mas esta esperando sua vez (so informativo) */
+    /* a carga quer ligar mas esta esperando sua vez */
     bool bomba_aguardando;
     bool cooler_aguardando;
     bool lampada_aguardando;

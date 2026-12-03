@@ -9,7 +9,7 @@
 #define OLED_PAGINAS  (OLED_ALTURA / 8)
 
 /* Abre o dispositivo (I2C_SLAVE 0x3C) e envia a sequencia de inicializacao.
- * Retorna 0 ou -errno. No modo SIMULACAO_LOCAL grava em arquivo de texto. */
+ * Retorna 0 ou -errno.*/
 int  oled_init(void);
 void oled_close(void);
 

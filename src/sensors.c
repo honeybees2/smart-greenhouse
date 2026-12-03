@@ -9,11 +9,9 @@
 #include <string.h>
 #include <unistd.h>
 
-#ifndef SIMULACAO_LOCAL
 #include <linux/i2c.h>
 #include <linux/i2c-dev.h>
 #include <sys/ioctl.h>
-#endif
 
 /* ------------------------------------------------------------------------ */
 /* Leitura generica de sysfs                                                */
@@ -65,6 +63,10 @@ typedef struct {
     bool     tem_ok;
 } tempo_t;
 
+/*-------------------------------------------------------------------------------------*/
+/*Limita a drequencia de leitura (500ms para todos os sensores menos o SHT30 que é 1s )*/
+/*-------------------------------------------------------------------------------------*/
+
 static bool chegou_a_hora(tempo_t *t, uint64_t agora, unsigned intervalo_ms)
 {
     if (t->tentou && agora - t->ultima_tentativa < intervalo_ms)
@@ -73,6 +75,7 @@ static bool chegou_a_hora(tempo_t *t, uint64_t agora, unsigned intervalo_ms)
     t->ultima_tentativa = agora;
     return true;
 }
+
 
 static void marcar_ok(tempo_t *t, uint64_t agora)
 {
@@ -159,17 +162,7 @@ static void atualizar_sht(sensors_data_t *s, uint64_t agora)
 
 /* ------------------------------------------------------------------------ */
 /* VEML7700: I2C em user space (0x10). lux = contagem * fator.              */
-/* No modo simulacao a contagem vem de um arquivo.                          */
 /* ------------------------------------------------------------------------ */
-
-#ifdef SIMULACAO_LOCAL
-
-static int veml_ler_contagem(int *raw)
-{
-    return read_sysfs_int(VEML_MOCK_PATH, raw);
-}
-
-#else
 
 static int veml_fd = -1;
 
@@ -224,8 +217,6 @@ static int veml_ler_contagem(int *raw)
     *raw = dados[0] | (dados[1] << 8);
     return 0;
 }
-
-#endif
 
 static struct { tempo_t t; int lux; } veml;
 
